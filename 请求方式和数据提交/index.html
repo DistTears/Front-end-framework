@@ -1,0 +1,89 @@
+<!-- 
+一.常见的请求方式：
+1.GET：
+获取数据
+2.POST：
+提交数据
+3.PUT：
+修改数据(全部)
+4.DELETE：
+删除数据
+5.PATCH：
+修改数据(部分)
+
+================================================================== 
+二.数据提交：
+1.axios请求配置：
+url：请求的URL网址
+method：请求的方法，GET可以省略(不区分大小写)
+data：提交数据
+2.代码演示：
+axios({
+  url:'目标资源地址',
+  method:'请求方式',
+  data:{
+  参数名:值
+  }
+}).then(result=>{
+  //对服务器返回的数据做后续处理
+})
+3.步骤：
+(1).指定发送的URL网址
+(2).指定请求的方式
+(3).指定要发送的数据
+==================================================================
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- 导入axios文件 -->
+  <script src="../lib/axios-0.18.0.js"></script>
+</head>
+
+
+<body>
+  <!-- 创建一个按钮 -->
+  <button class="btn">按钮</button>
+
+  <script>
+    /* 数据提交方式测试
+  注册用户: http://hmajax.itheima.net/api/register
+  请求方法: POST
+  参数名:
+  username: 用户名 (中英文和数字组成, 最少8位)
+  password: 密码 (最少6位)
+  
+  目标: 点击按钮, 通过axios提交用户和密码, 完成注册
+  */
+
+    // 1.为按钮添加点击事件
+    document.querySelector('.btn').addEventListener
+      ('click', () => {
+        // 2.添加axios函数
+        axios({
+          // 资源路径
+          url: 'http://hmajax.itheima.net/api/register',
+          // 请求方式
+          method: 'POST',
+          // 发送的数据
+          data: {
+            username: 'clbit1111111',
+            password: '123456'
+          }
+        }).then(result => {
+          console.log(result);
+
+        })
+      })
+
+
+  </script>
+
+</body>
+
+</html>
