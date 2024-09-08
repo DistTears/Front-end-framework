@@ -1,0 +1,51 @@
+<!-- 
+一.认识URL：
+1.URL的组成：http://hmajax.itheima.net/api/province
+(1).协议：
+http
+(2).域名：
+hmajax.itheima.net
+(3).资源路径：
+/api/province
+2.协议：
+(1).概念：
+http协议：超文本传入协议，规定浏览器和服务器之间的传输数据的格式
+3.域名：
+(1).概念：
+标记服务器在互联网中的方位
+4.资源路径：
+(1).概念：
+标记资源在服务器下的具体位置
+============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- 导入axios文件 -->
+  <script src="../lib/axios-0.18.0.js"></script>
+</head>
+
+<body>
+  <p></p>
+  <script>
+    // url地址的测试
+    //  http://hmajax.itheima.net/api/news
+
+    axios({
+      url: 'http://hmajax.itheima.net/api/news'
+    }).then(result => {
+      // 查看url服务器的数据
+      console.log(result)
+      // data是我们想要的数据
+      console.log(result.data)
+
+
+    })
+  </script>
+</body>
+
+</html>
