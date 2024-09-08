@@ -1,0 +1,71 @@
+<!-- 
+一.除识AJAX：
+1.概念：
+AJAX是浏览器与服务器进行数据通信的技术
+2.使用：
+(1).先使用axios库，与服务器进行数据通信
+---基于XMLHttpRequest封装，代码简单
+---Vue，React项目中都会用到axios
+(2).在学习XMLHttpRequest对象的使用，了解AJAX底层原理
+3.axios的使用：
+1.引入axios.js文件：
+E:\文档\JAVAWeb安装包\axios-0.18.0.js
+2.使用axios函数：
+(1).传入配置对象
+(2).再用.then回调函数接收结果，并做后续处理
+4.axios的代码演示：
+axios({
+  url:''
+}).then((result)=>{
+  //对结果进行处理
+})
+
+======================================================================== 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>初识AJAX</title>
+  <!-- 导入axios文件 -->
+  <script src="E:\文档\JAVAWeb安装包\axios-0.18.0.js"></script>
+
+
+
+</head>
+
+<body>
+  <p></p>
+
+  <script>
+
+    // AJAX测试
+    // axios库地址：https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js
+    // 省份数据地址：http://hmajax.itheima.net/api/province  
+
+
+
+    axios({
+      url: 'http://hmajax.itheima.net/api/province'
+    }).then((result) => {
+      // 查看返回的数据
+      console.log(result.data)
+      // 查看省份数组
+      console.log(result.data.list)
+
+      // 将省份数据使用br进行拼接，方便打印页面中查看
+      result.data.list = result.data.list.join('<br>')
+      console.log(result.data.list)
+
+      // 打印入页面中
+      document.querySelector('p').innerHTML = result.data.list
+
+    })
+  </script>
+
+
+</body>
+
+</html>
