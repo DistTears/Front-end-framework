@@ -1,0 +1,161 @@
+<!-- 
+一.用户登陆的步骤：
+1.点击登陆时，判断用户名和密码长度
+2.提交数据和服务器通信
+3.提示信息
+========================================================= 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>11.案例_登录</title>
+  <!-- 引入bootstrap.css -->
+  <link rel="stylesheet" href="../lib/bootstrap.min.css">
+  <!-- 引入axios文件 -->
+  <script src="../lib/axios-0.18.0.js"></script>
+  <!-- 公共 -->
+  <style>
+    html,
+    body {
+      background-color: #EDF0F5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 520px;
+      height: 540px;
+      background-color: #fff;
+      padding: 60px;
+      box-sizing: border-box;
+    }
+
+    .container h3 {
+      font-weight: 900;
+    }
+  </style>
+  <!-- 表单容器和内容 -->
+  <style>
+    .form_wrap {
+      color: #8B929D !important;
+    }
+
+    .form-text {
+      color: #8B929D !important;
+    }
+  </style>
+  <!-- 提示框样式 -->
+  <style>
+    .alert {
+      transition: .5s;
+      opacity: 0;
+    }
+
+    .alert.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h3>欢迎-登录</h3>
+    <!-- 登录结果-提示框 -->
+    <div class="alert alert-success" role="alert">
+      提示消息
+    </div>
+    <!-- 表单 -->
+    <div class="form_wrap">
+      <form>
+        <div class="mb-3">
+          <label for="username" class="form-label">账号名</label>
+          <input type="text" class="form-control username">
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">密码</label>
+          <input type="password" class="form-control password">
+        </div>
+        <button type="button" class="btn btn-primary btn-login"> 登 录 </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+
+    //1.获取到所需的DOM对象
+    const usernameDOM = document.querySelector('.username')
+    const passwordDOM = document.querySelector('.password')
+    const btnDOM = document.querySelector('.btn')
+    const alertDOM = document.querySelector('.alert')
+
+    //2.为按钮添加点击事件
+    btnDOM.addEventListener('click', () => {
+      //3. 获取到输入框用户名和密码的值
+      let usernameValue = usernameDOM.value
+      let passwordValue = passwordDOM.value
+      console.log('用户名+密码', usernameValue, passwordValue)
+
+
+      //4.对输入的值进行判断
+      if (usernameValue.length < 8) {
+        console.log('用户名的长度必须>=8')
+        tip('用户名的长度必须>=8', false)
+        return
+      }
+
+      if (passwordValue.length < 6) {
+        console.log('密码的长度必须>=6')
+        tip('密码的长度必须>=6', false)
+        return
+
+      }
+      // 5.发送axios请求，将数据发送给服务器
+      axios({
+        url: 'http://hmajax.itheima.net/api/login',
+        method: 'post',
+        data: {
+          username: usernameValue,
+          password: passwordValue
+        }
+      }).then(result => {
+        // 当登陆成功
+        console.log('成功的信息', result.data.message)
+        tip(' result.data.message', false)
+      }).catch(error => {
+        // 当处理失败
+        console.log('失败的信息', result.response.data.message)
+        tip('result.response.data.message', false)
+      })
+    })
+
+    // 6.书写提示信息弹窗，并替换掉上述log
+    function tip(msg, isSuccess) {
+      // 显示提示框
+      alertDOM.classList.add('show')
+
+      // 判断此时是正确还是错误
+      alertDOM.innerHTML = msg
+
+      const bgStyle = isSuccess ? 'alert-success' : 'alert-danger'
+      alertDOM.classList.add(bgStyle)
+
+      // 3> 过2秒隐藏
+      setTimeout(() => {
+        alertDOM.classList.remove('show')
+        // 提示：避免类名冲突，重置背景色
+        alertDOM.classList.remove(bgStyle)
+      }, 2000)
+
+    }
+
+  </script>
+</body>
+
+</html>
