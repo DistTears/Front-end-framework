@@ -1,0 +1,77 @@
+<!-- 
+一.Bootstrap弹窗：
+1.功能：
+不离开当前页面，显示单独内容，供用户操作
+2.步骤：
+(1).引入bootstrap.css和bootstrap.js
+(2).准备弹窗标签，确认解构
+(3).通过自定义属性，控制弹窗的显示和隐藏
+3.控制显示和隐藏的两种方式：
+(1).属性控制
+  - 控制按钮绑定弹窗并显示的属性：data-bs-toggle = "modal" data-bs-target = "css选择器"
+  - 控制按钮让弹窗隐藏的属性：data-bs-dismiss = "modal"
+(2).js控制
+ - 步骤：
+ //获取指定弹窗的对象
+ const modalDom = document.querySelect('css选择器')
+ const modal = new bootstrap.Modal(modalDom)
+
+ //显示弹窗：
+ modal = show()
+
+ //隐藏弹窗
+ modal.hide()
+============================================================= 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 弹框</title>
+  <!-- 引入bootstrap.css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- 
+    目标：使用Bootstrap弹框
+    1. 引入bootstrap.css 和 bootstrap.js
+    2. 准备弹框标签，确认结构
+    3. 通过自定义属性，控制弹框的显示和隐藏
+   -->
+  <!-- 为按钮添加弹窗的事件 -->
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target=" .mybox">
+    显示弹框
+  </button>
+
+  <!-- 弹窗：默认是不显示的，因为属性设置display:none -->
+  <div class="modal mybox" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <!-- 弹窗头部 -->
+        <div class="modal-header">
+          <h5 class="modal-title">头部</h5>
+          <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <!-- 弹窗身体 -->
+        <div class="modal-body">
+          <p>内容</p>
+        </div>
+        <!-- 弹窗尾部 -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary">确认</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 引入bootstrap.js -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>
