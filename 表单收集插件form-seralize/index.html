@@ -1,0 +1,57 @@
+<!-- 
+一.form-serialize插件：
+1.作业：
+快速收集表单元素的值
+2.语法：
+const form = document.querySelector('表单类名')
+const data = serialize(form,{hash:true,empty:true}) 
+3.上述代码详解：
+参数1：
+ - 要提交的表单的DOM对象
+参数2：
+ - hash：表示提交数据的数据结构
+  - true：以对象的形式提交
+  - false：以查询参数的形式提交
+参数3：
+ - empty：表示是否允许提交空值
+  - true：允许提交空值，值为''
+  - false：不允许提交空值
+===================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13.form-serialize插件使用</title>
+  <!-- 导入form-serialize插件 -->
+  <script src="../lib/form-serialize.js"></script>
+</head>
+
+<body>
+  <form action="javascript:;" class="example-form">
+    <input type="text" name="uname">
+    <br>
+    <input type="text" name="pwd">
+    <br>
+    <input type="button" class="btn" value="提交">
+  </form>
+  <!-- 
+    目标：在点击提交时，使用form-serialize插件，快速收集表单元素值
+  -->
+  <script>
+    document.querySelector('.btn').addEventListener('click', () => {
+      // 获取表单的对象
+      const form = document.querySelector('.example-form')
+      // 使用插件获取表单中的数据
+      const data = serialize(form, { hash: true, empty: true })
+      // 查看数据
+      console.log(data);
+
+    })
+  </script>
+</body>
+
+</html>
