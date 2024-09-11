@@ -1,0 +1,68 @@
+<!-- 
+一.Promise:
+1.定义：
+Promise对象用于表示一个异步操作的最终完成(或者失败)及其结果值
+2.优点：
+(1).逻辑更清楚 
+(2).了解axios函数内部运作机制
+(3). 能解决回调函数地域问题
+3.代码演示：
+//常见Promise对象
+const p = new Promise((resolve,reject)=>{
+  //执行异步任务-并传递结果
+  //成功调用：resolve(值) 触发then()执行
+  //失败调用：reject(值) 触发catch()执行
+})
+//接收结果
+p.then(result=>{
+//成功
+}).catch(error=>{
+//失败
+})
+========================================================================
+二.Promise的三种状态：
+1.待定 - pending：-new Promise()
+初始状态，即没有被兑现，也没有被拒绝
+2.已兑现 - fulfilled：- resolve()
+意味着，操作成功完成
+3.已拒绝：- rejected - reject()
+rejected：意味着，操作失败
+4.注意：
+Promise对象一旦被兑现/拒绝就是已经敲定了，状态无法再被改变
+========================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- 使用Promise管理异步任务 -->
+  <script>
+    // 1.创建Promise对象
+    const p = new Promise((resolve, reject) => {
+      // 2.设置异步任务
+      setTimeout(() => {
+        // 成功
+        // resolve('异步任务-成功')
+        // 失败
+        reject('异步任务-失败')
+      }, 2000)
+    })
+
+    // 3.使用then和catch接收结果
+    p.then(result => {
+      console.log(result)
+
+    }).catch(error => {
+      console.log(error)
+
+    })
+  </script>
+</body>
+
+</html>
