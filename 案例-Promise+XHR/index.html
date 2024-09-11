@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <p></p>
+  <!-- 测试：使用Promise+XHR的技术栈获取列表信息 -->
+  <script>
+    // 1.创建Promise对象
+    const p = new Promise((resolve, reject) => {
+      // 2.设置异步信息
+      // 2.1：创建XHR对象
+      const xhr = new XMLHttpRequest()
+      // 2.2：设置配置信息
+      xhr.open('GET', 'http://hmajax.itheima.net/api/province')
+      // 2.3：收集返回数据
+      xhr.addEventListener('loadend', () => {
+        console.log('服务器返回数据', xhr.response)
+        // 如果，状态码位于200~300那么就是成功
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve(xhr.response)
+        } else {
+          // 否则就是失败
+          reject(new Error(xhr.response))
+        }
+      })
+      // 2.4发送数据
+      xhr.send()
+    })
+
+    // 3.使用then和catch处理数据
+    p.then(result => {
+      console.log('获取成功的数据', result)
+      // 渲染
+      document.querySelector('p').innerHTML = JSON.parse(result).list.join('<br>')
+    }).catch(error => {
+      console.dir('获取失败的数据', error)
+      // 渲染
+      document.querySelector('p').innerHTML = error.message
+    })
+  </script>
+</body>
+
+</html>
