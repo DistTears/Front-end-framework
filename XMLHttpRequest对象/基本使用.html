@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <p></p>
+  <!-- 测试，使用XHR将省的名字都打印在页面中 -->
+  <script>
+    // 1.创建XHR对象
+    const xhr = new XMLHttpRequest()
+    // 2.指定方法和url路径
+    xhr.open('GET', 'http://hmajax.itheima.net/api/province')
+    // 3.收集服务器返回的数据
+    xhr.addEventListener('loadend', () => {
+      // 4.xhr.response是后端返回的数据
+      console.log('后端返回的数据', xhr.response)
+      // 5.将json数据转化为对象
+      const obj = JSON.parse(xhr.response)
+      console.log('转化后的数据', obj)
+      // 6.收集省份数据
+      const data = obj.list.join('<br>')
+      console.log('收集后的数据', data)
+      // 7.渲染
+      document.querySelector('p').innerHTML = data
+
+
+
+    })
+    // 注意：最后记得发送请求
+    xhr.send()
+  </script>
+</body>
+
+</html>

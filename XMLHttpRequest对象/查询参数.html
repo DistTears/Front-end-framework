@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <p></p>
+  <!-- 使用带参数的XHR查询辽宁省的城市 -->
+  <script>
+    // 1.创建XHR对象
+    const xhr = new XMLHttpRequest()
+    // 2.设置配置
+    xhr.open('GET', 'http://hmajax.itheima.net/api/city?pname=辽宁省')
+    // 3.收集返回数据
+    xhr.addEventListener('loadend', () => {
+      console.log('服务器返回数据', xhr.response)
+      // 渲染
+      document.querySelector('p').innerHTML = JSON.parse(xhr.response).list.join('<br>')
+    })
+    // 4.发送请求
+    xhr.send()
+  </script>
+</body>
+
+</html>
