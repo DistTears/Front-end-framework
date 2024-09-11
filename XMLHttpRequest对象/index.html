@@ -37,4 +37,18 @@ axios内部采用XHR与服务器交互
   const queryString = paramsObj.toString()
 (4).在路径参数中，使用${}模板字符串传入上述参数字符串即可
 ===================================================================================
+四.数据提交：
+1.步骤：
+(1). 设置请求头-告诉服务器内容类型（JSON字符串）
+xhr.setRequestHeader('Content-Type', 'application/json')
+(2). // 准备提交的数据
+      const userObj = {
+        username: 'itheima007',
+        password: '7654321'
+      }
+(3).把要提交的数据转化为JSON字符串
+const userStr = JSON.stringify(userObj)
+(4). // 设置请求体，发起请求
+ xhr.send(userStr)
+ ===================================================================================
 -->
