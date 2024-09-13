@@ -1,0 +1,52 @@
+<!-- 
+一.宏任务和微任务：
+1.概念：
+ES6之后引入了Promise对象，让JS引擎也可以发起异步任务
+2.异步任务分为：
+  宏任务：由浏览器环境执行的异步代码
+  微任务：由JS引擎环境执行的异步代码
+3.宏任务：
+JS脚本执行事件
+setTimeout/setInterval
+AJAX请求完成事件
+用户交互事件
+4.微任务：
+Promise对象.then()
+5.注意：
+Promise本身是同步的，then()结果是异步的
+6.执行步骤：
+(1).执行第一个script脚本事件宏任务，里面同步代码
+(2).遇到宏任务/微任务交给宿主环境，有结果回调函数进入对应队列
+(3).当执行栈空闲时，清空微任务队列，再执行下一个宏任务，从1再来
+=======================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微任务与宏任务</title>
+</head>
+
+<body>
+  <script>
+    /**
+     * 目标：阅读并回答打印的执行顺序
+    */
+    console.log(1)
+    setTimeout(() => {
+      console.log(2)
+    }, 0)
+    const p = new Promise((resolve, reject) => {
+      resolve(3)
+    })
+    p.then(res => {
+      console.log(res)
+    })
+    console.log(4)
+  </script>
+</body>
+
+</html>
