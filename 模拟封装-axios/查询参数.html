@@ -1,0 +1,68 @@
+<!-- 
+/**
+     * 目标：封装_简易axios函数_获取地区列表
+     *  1. 判断有params选项，携带查询参数
+     *  2. 使用URLSearchParams转换，并携带到url上
+     *  3. 使用myAxios函数，获取地区列表
+    */ 
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <p></p>
+
+  <script>
+    function myAxios(config) {
+      return new Promise((resolve, reject) => {
+        //1.判断是否有params选项，携带查询参数
+        if (config.params) {
+          //2.使用URLSearchParams转换，并携带到url上
+          const obj = new URLSearchParams(config.params)
+          //转化为&拼接的字符串
+          const queryString = obj.toString()
+          //拼接到url后面
+          config.url += `?${queryString}`
+        }
+        const xhr = new XMLHttpRequest()
+        xhr.open(config.method || 'GET', config.url)
+
+        xhr.addEventListener('loadend', () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(JSON.parse(xhr.response))
+          } else {
+            reject(new Error(xhr.response))
+          }
+        })
+
+        xhr.send()
+      })
+    }
+
+
+    myAxios({
+      url: 'http://hmajax.itheima.net/api/area',
+      params: {
+        pname: '辽宁省',
+        cname: '大连市'
+      }
+      //不给传递方式就是默认GET
+    }).then(result => {
+      console.log(result.list)
+      document.querySelector('p').innerHTML = result.list.join('<br>')
+
+    }).catch(error => {
+      console.log(error.message)
+      document.querySelector('p').innerHTML = error.message
+
+    })
+  </script>
+</body>
+
+</html>
