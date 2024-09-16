@@ -5,6 +5,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+    transition: all 0.5s;
 }
 /* 提示框 */
 .alert{
@@ -14,9 +15,11 @@ body {
   left: 50%;
   transform: translateX(-50%);
   display: none;
+  transition: all 0.5s;
 }
 .show{
   display: block !important;
+  transition: all 0.5s;
 }
 
 /* 登录 */
