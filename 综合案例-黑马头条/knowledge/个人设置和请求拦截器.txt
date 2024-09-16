@@ -1,0 +1,33 @@
+一.个人信息设置：
+1.需求：
+设置用户昵称
+2.语法：
+axios可以再headers选项中传递请求头参数
+3.问题：
+很多接口，都需要携带token令牌字符串，代码过于冗余
+4.解决：
+在请求拦截器统一设置公共headers选项
+5.代码演示：
+axis({
+  url:'目标资源地址',
+  headers:{
+    Authorization:`Bearer ${localStorage.getItem('token')}`
+  }
+})
+============================================================================
+二.axios请求拦截器：
+1.概念：
+在发起请求之前，出发的配置函数，对请求参数进行额外的配置
+2.请求拦截器配置函数：
+// 添加请求拦截器
+axios.interceptors.request.use(function (config) {
+  // 在发送请求之前做些什么
+  // 统一携带 token 令牌字符串在请求头上
+  const token = localStorage.getItem('token')
+  token && (config.headers.Authorization = `Bearer ${token}`)
+  return config;
+}, function (error) {
+  // 对请求错误做些什么
+  return Promise.reject(error);
+});
+============================================================================

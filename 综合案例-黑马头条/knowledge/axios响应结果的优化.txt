@@ -1,0 +1,14 @@
+一.axios响应结果的优化：
+1.对于axios返回结果result来说，result.data.data才是我们需要的数据对象
+那么我们怎么样可以让axios直接接收服务器返回的响应真实数据
+  使用axios响应拦截器中的成功回调函数，设置result的结果并返回这个Promise对象
+2.代码演示：
+// 添加响应拦截器
+axios.interceptors.response.use(function (response) {
+  // 2xx 范围内的状态码都会触发该函数。
+  // 对响应数据做点什么，例如：直接返回服务器的响应结果对象
+  const result = response.data
+  return result;
+}, function (error) {
+})
+================================================================================

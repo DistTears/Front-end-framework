@@ -23,6 +23,12 @@ document.querySelector('.btn').addEventListener('click',()=>{
   }).then(result=>{
     // .调用写好的弹窗函数，传入相应的参数
     myAlert(true,'登陆成功')
+     //1.2 登录成功后，保存 token 令牌字符串到本地，并跳转到内容列表页面
+     localStorage.setItem('token',result.data.token)
+     setTimeout(()=>{
+     location.href = '../content/index.html'
+     },1500)
+
     console.log('登陆成功服务器信息',result)
     
   }).catch(error=>{
