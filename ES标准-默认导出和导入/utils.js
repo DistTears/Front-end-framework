@@ -11,7 +11,7 @@ const getArraySum = array =>{
 }
 
 //3.导出
-module.exports = {
+export default {
   url:baseURL,
   arraySum : getArraySum
 }
