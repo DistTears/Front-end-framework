@@ -14,7 +14,7 @@
 1.新建并初始化项目，编写业务源代码
 封装utils包，校验手机号长度和验证码长度，在src/index.js中使用并打包观察
 2.下载webpack webpack-cli 到当前项目中(版本独立)，并在package.json配置局部自定义命令
-npm iu webpack webpack-cli --save-dev
+npm i webpack webpack-cli --save-dev
 "scripts":{
   "build":"webpack"
 },
