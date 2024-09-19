@@ -31,5 +31,7 @@ import {username,password} from './utils/check.js'
 console.log(username('1234567'))
 console.log(password('123456'))
 //2.准备webpack环境配置
+//3.配置自定义命令
+//4.运行打包命令
 
 
