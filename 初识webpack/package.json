@@ -1,6 +1,6 @@
 {
   "description": "",
-  "script":{
+  "scripts":{
      "build": "webpack --mode production"
   },
   "devDependencies": {
