@@ -1,5 +1,5 @@
 /* 
-================该知识点部署在初识webpack项目中====================
+==================该知识点书写在案例-总结webpack项目中==========================
 一.webpack让其自动生成html文件
 1.下载html-webpack-plugin本地软件包
 npm i html -webpack-plugin --sae-dev
